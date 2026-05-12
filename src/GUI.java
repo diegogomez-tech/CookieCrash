@@ -14,7 +14,7 @@ public class GUI implements ActionListener {
 
     public GUI() {
         frame = new JFrame("Cookie Crash");
-        button = new JButton("Click Me");
+        button = new JButton(new ImageIcon("cookie.jpeg"));
         panel = new JPanel();
         label = new JLabel("Cookies: 0");
 
@@ -26,8 +26,8 @@ public class GUI implements ActionListener {
             }
         });
 
-        panel.setBorder(BorderFactory.createEmptyBorder(100,100,100,100));
-        panel.setLayout(new GridLayout(10,10));
+        panel.setBorder(BorderFactory.createEmptyBorder(150,150,150,150));
+        panel.setLayout(new GridLayout(15,15));
         panel.setBackground(Color.GRAY);
         panel.add(button);
         panel.add(label);
@@ -35,10 +35,10 @@ public class GUI implements ActionListener {
 
         frame.add(panel,BorderLayout.CENTER);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(new GridLayout(10,10));
+        frame.setLayout(new GridLayout(15,15));
         frame.add(label);
         frame.add(button);
-        frame.setSize(250, 250);
+        frame.setSize(400, 400);
         frame.setVisible(true);
     }
 
