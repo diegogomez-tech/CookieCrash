@@ -5,45 +5,65 @@ import java.awt.event.ActionListener;
 
 public class GUI implements ActionListener {
 
-    static int count = 0;
+    Cookies myCookies = new Cookies();
 
     JFrame frame;
     JPanel panel;
     JLabel label;
-    JButton button;
+    JButton cookieButton;
+    JButton upgradeButton;
+
 
     public GUI() {
+
         frame = new JFrame("Cookie Crash");
-        button = new JButton(new ImageIcon("cookie.jpeg"));
+
+        cookieButton = new JButton(new ImageIcon("cookie.jpeg"));
+        cookieButton.setPreferredSize(new Dimension(100,100));
+
+        upgradeButton = new JButton("Upgrade Cookie");
+        upgradeButton.setPreferredSize(new Dimension(200,50));
+
         panel = new JPanel();
-        label = new JLabel("Cookies: 0");
+        label = new JLabel("Cookies:" + myCookies.getCount() + " | Cookies Per Click: "
+                + myCookies.getCookiesPerClick());
 
-
-        button.addActionListener(new ActionListener() {
+//functionality for cookie button
+        cookieButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                count++;
-                label.setText("Cookies: " + count);
+                myCookies.click();
+                updateLabel();
             }
         });
 
-        panel.setBorder(BorderFactory.createEmptyBorder(150,150,150,150));
-        panel.setLayout(new GridLayout(15,15));
-        panel.setBackground(Color.GRAY);
-        panel.add(button);
+//for upgrade button
+upgradeButton.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) {
+        myCookies.upgradeButton();
+        updateLabel();
+    }
+});
+
+
+        panel.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+        panel.setBackground(Color.CYAN);
+        panel.add(upgradeButton);
+        panel.add(cookieButton);
         panel.add(label);
 
 
         frame.add(panel,BorderLayout.CENTER);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(new GridLayout(15,15));
-        frame.add(label);
-        frame.add(button);
-        frame.setSize(400, 400);
+        frame.setSize(600, 600);
         frame.setVisible(true);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
+    }
+    private void updateLabel(){
+        label.setText("cookies: "+ myCookies.getCount()+
+                " | Cookies Per Click: " + myCookies.getCookiesPerClick());
     }
 }

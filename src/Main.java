@@ -3,10 +3,9 @@ import java.awt.event.ActionListener;
 
 public class Main {
     public static void main(String[] args) {
-        new Cookies();
-        new Buildings();
+        //new Cookies();
+        //new Buildings();
         new GUI();
     }
-
 }
 
